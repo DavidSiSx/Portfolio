@@ -17,11 +17,19 @@ interface ProjectsProps {
       desc: string;
       tech: string[];
       url: string;
+      links?: { label: string; url: string }[];
     }[];
   };
 }
 
 const PROJECT_THEMES = [
+  { // KBeca - Turquoise
+    '--project-accent': '#00E5B4',
+    '--project-border': 'rgba(0, 229, 180, 0.35)',
+    '--project-border-hover': 'rgba(0, 229, 180, 0.75)',
+    '--project-glow': 'rgba(0, 229, 180, 0.14)',
+    '--project-badge-bg': 'rgba(0, 229, 180, 0.12)',
+  },
   { // Hexacore - Grass Route Green
     '--project-accent': '#a8e356',
     '--project-border': 'rgba(120, 200, 80, 0.4)',
@@ -29,51 +37,44 @@ const PROJECT_THEMES = [
     '--project-glow': 'rgba(120, 200, 80, 0.15)',
     '--project-badge-bg': 'rgba(120, 200, 80, 0.15)',
   },
-  { // Invitaciones XV - Pink
-    '--project-accent': '#FF69B4',
-    '--project-border': 'rgba(255, 105, 180, 0.3)',
-    '--project-border-hover': 'rgba(255, 105, 180, 0.6)',
-    '--project-glow': 'rgba(255, 105, 180, 0.12)',
-    '--project-badge-bg': 'rgba(255, 105, 180, 0.1)',
+  { // StudyAI - Electric Cyan
+    '--project-accent': '#38BDF8',
+    '--project-border': 'rgba(56, 189, 248, 0.35)',
+    '--project-border-hover': 'rgba(56, 189, 248, 0.75)',
+    '--project-glow': 'rgba(56, 189, 248, 0.14)',
+    '--project-badge-bg': 'rgba(56, 189, 248, 0.12)',
   },
-  { // Smart Farm - Lime Green
+  { // EchoScrap - Wasteland Amber
+    '--project-accent': '#F59E0B',
+    '--project-border': 'rgba(245, 158, 11, 0.35)',
+    '--project-border-hover': 'rgba(245, 158, 11, 0.75)',
+    '--project-glow': 'rgba(245, 158, 11, 0.14)',
+    '--project-badge-bg': 'rgba(245, 158, 11, 0.12)',
+  },
+  { // Gestor Agrícola - Lime Green
     '--project-accent': '#AEEA00',
     '--project-border': 'rgba(174, 234, 0, 0.3)',
     '--project-border-hover': 'rgba(174, 234, 0, 0.6)',
     '--project-glow': 'rgba(174, 234, 0, 0.12)',
     '--project-badge-bg': 'rgba(174, 234, 0, 0.1)',
-  },
-  { // Zotz Barber - Amber / Red
-    '--project-accent': '#FF3366',
-    '--project-border': 'rgba(255, 51, 102, 0.3)',
-    '--project-border-hover': 'rgba(255, 51, 102, 0.6)',
-    '--project-glow': 'rgba(255, 51, 102, 0.12)',
-    '--project-badge-bg': 'rgba(255, 51, 102, 0.1)',
-  },
-  { // AI Dashboard - Neon Emerald
-    '--project-accent': '#00FFCC',
-    '--project-border': 'rgba(0, 255, 204, 0.3)',
-    '--project-border-hover': 'rgba(0, 255, 204, 0.6)',
-    '--project-glow': 'rgba(0, 255, 204, 0.12)',
-    '--project-badge-bg': 'rgba(0, 255, 204, 0.1)',
   }
 ];
 
 const TITLE_GENRE_CLASSES = [
+  'project-title--jpop',
   'project-title--panic',
-  'project-title--chayanne',
-  'project-title--greenday',
   'project-title--jazz',
-  'project-title--jpop'
+  'project-title--greenday',
+  'project-title--chayanne'
 ];
 
 const ProjectSleeveArt: React.FC<{ index: number }> = ({ index }) => {
   const albumData = [
+    { src: `${import.meta.env.BASE_URL}abums/KBecaAlbum.jpg`, alt: 'Portada del álbum KBeca Scholarship Engine' },
     { src: `${import.meta.env.BASE_URL}abums/hexacorealbum.webp`, alt: 'Portada del álbum Hexacore Chiptunes' },
-    { src: `${import.meta.env.BASE_URL}abums/XVAlbum.webp`, alt: 'Portada del álbum Invitaciones Sinfónicas' },
-    { src: `${import.meta.env.BASE_URL}abums/GestorAlbum.webp`, alt: 'Portada del álbum Harvest Folk' },
-    { src: `${import.meta.env.BASE_URL}abums/BarberAlbum.webp`, alt: 'Portada del álbum Barber Chair Blues' },
-    { src: `${import.meta.env.BASE_URL}abums/AIalbum.webp`, alt: 'Portada del álbum Neural Beats AI' }
+    { src: `${import.meta.env.BASE_URL}abums/StudyAIAlbum.jpg`, alt: 'Portada del álbum StudyAI Neural Synth' },
+    { src: `${import.meta.env.BASE_URL}abums/EchoScrapAlbum.jpg`, alt: 'Portada del álbum EchoScrap Wasteland' },
+    { src: `${import.meta.env.BASE_URL}abums/GestorAlbum.webp`, alt: 'Portada del álbum Harvest Folk' }
   ];
   
   const album = albumData[index];
@@ -94,7 +95,15 @@ const ProjectLabelIcon: React.FC<{ index: number }> = ({ index }) => {
   
   const renderLabelDesign = () => {
     switch (index) {
-      case 0: // Hexacore - Panic! at the Disco (Circus / Theatrical Gothic Serif)
+      case 0: // KBeca - Geometric Indie Teal
+        return (
+          <>
+            <circle cx="12" cy="12" r="9.2" stroke="rgba(0,0,0,0.18)" strokeWidth="0.5" fill="none" />
+            <polygon points="12,4 16,12 12,15 8,12" fill="none" stroke="#000" strokeWidth="1" opacity="0.7" />
+            <text x="12" y="20.2" textAnchor="middle" fill="#000" fontSize="1.5" fontFamily="'Righteous', sans-serif" fontWeight="700" letterSpacing="0.06em">KBECA</text>
+          </>
+        );
+      case 1: // Hexacore - Panic! at the Disco (Circus / Theatrical Gothic Serif)
         return (
           <>
             <circle cx="12" cy="12" r="10" stroke="#000" strokeWidth="1.2" fill="none" opacity="0.4" />
@@ -104,47 +113,32 @@ const ProjectLabelIcon: React.FC<{ index: number }> = ({ index }) => {
             <text x="12" y="19" textAnchor="middle" fill="#000" fontSize="1.8" fontWeight="800" fontFamily="'Cinzel Decorative', Georgia, serif" letterSpacing="0.2">CORE</text>
           </>
         );
-      case 1: // Invitaciones XV - Chayanne (Elegant Latin Romantic Pop)
-        return (
-          <>
-            <circle cx="12" cy="12" r="9" stroke="rgba(0,0,0,0.15)" strokeWidth="0.5" fill="none" />
-            <path d="M 5,6 L 11,18 M 11,6 L 5,18" stroke="#000" strokeWidth="1" opacity="0.6" />
-            <path d="M 13,6 L 17,18 21,6" stroke="#000" strokeWidth="1" opacity="0.6" />
-            <text x="12" y="5.2" textAnchor="middle" fill="#000" fontSize="1.5" fontFamily="'Playfair Display', Georgia, serif" fontStyle="italic" fontWeight="700">XV RECORD</text>
-            <text x="12" y="20.5" textAnchor="middle" fill="#000" fontSize="1.5" fontFamily="'Playfair Display', Georgia, serif" fontStyle="italic" fontWeight="700">SIDE A</text>
-          </>
-        );
-      case 2: // Gestor Agrícola - Green Day (Typewriter Punk Rock)
+      case 2: // StudyAI - Synthwave Hologram
         return (
           <>
             <circle cx="12" cy="12" r="9.2" stroke="rgba(0,0,0,0.15)" strokeWidth="0.5" fill="none" />
-            <path d="M12 4c-1.5 2-2 3.5-1.5 6 1.5-2.5 3-3 4-5.5.3.8.3 1.8-.2 2.5-.8 1-2.2 2-2.3 3" stroke="#000" strokeWidth="0.8" fill="none" opacity="0.75" />
-            <text x="12" y="19.5" textAnchor="middle" fill="#000" fontSize="1.5" fontFamily="'Special Elite', Courier, monospace" fontWeight="700" letterSpacing="0.05em">FARM LP</text>
-          </>
-        );
-      case 3: // Zotz Barber - Jazz (Classy High-Contrast Blue Note Jazz)
-        return (
-          <>
-            <circle cx="12" cy="12" r="9.2" stroke="rgba(0,0,0,0.15)" strokeWidth="0.5" fill="none" />
-            <g transform="translate(8, 7) scale(0.65)" stroke="#000" strokeWidth="1.2" fill="none" opacity="0.7">
-              <circle cx="4" cy="4" r="2.5" />
-              <circle cx="4" cy="12" r="2.5" />
-              <line x1="6.5" y1="5.5" x2="14" y2="13" />
-              <line x1="6.5" y1="10.5" x2="14" y2="3" />
-            </g>
-            <text x="12" y="20.5" textAnchor="middle" fill="#000" fontSize="1.4" fontFamily="'Bodoni Moda', 'Didot', serif" fontWeight="800" fontStyle="italic" letterSpacing="0.05em">BARBER</text>
-          </>
-        );
-      case 4: // AI Dashboard - J-Pop (Futuristic Geometric J-Pop)
-        return (
-          <>
-            <circle cx="12" cy="12" r="9.2" stroke="rgba(0,0,0,0.15)" strokeWidth="0.5" fill="none" />
-            <g stroke="#000" strokeWidth="0.8" fill="none" opacity="0.6">
+            <g stroke="#000" strokeWidth="0.8" fill="none" opacity="0.65">
               <line x1="12" y1="3" x2="12" y2="21" />
               <line x1="3" y1="12" x2="21" y2="12" />
               <circle cx="12" cy="12" r="2.5" fill={accent} stroke="#000" strokeWidth="0.8" />
             </g>
-            <text x="12" y="20.5" textAnchor="middle" fill="#000" fontSize="1.4" fontFamily="'Righteous', sans-serif" fontWeight="700" letterSpacing="0.05em">AI CORE</text>
+            <text x="12" y="20.5" textAnchor="middle" fill="#000" fontSize="1.4" fontFamily="'Bodoni Moda', 'Didot', serif" fontWeight="800" fontStyle="italic" letterSpacing="0.05em">STUDY AI</text>
+          </>
+        );
+      case 3: // EchoScrap - Wasteland Amber
+        return (
+          <>
+            <circle cx="12" cy="12" r="9.2" stroke="rgba(0,0,0,0.18)" strokeWidth="0.5" fill="none" />
+            <path d="M 6,16 L 12,5 L 18,16" fill="none" stroke="#000" strokeWidth="1.1" opacity="0.7" />
+            <text x="12" y="20" textAnchor="middle" fill="#000" fontSize="1.35" fontFamily="'Special Elite', Courier, monospace" fontWeight="700" letterSpacing="0.04em">ECHOSCRAP</text>
+          </>
+        );
+      case 4: // Gestor Agrícola - Farm LP
+        return (
+          <>
+            <circle cx="12" cy="12" r="9.2" stroke="rgba(0,0,0,0.15)" strokeWidth="0.5" fill="none" />
+            <path d="M12 4c-1.5 2-2 3.5-1.5 6 1.5-2.5 3-3 4-5.5.3.8.3 1.8-.2 2.5-.8 1-2.2 2-2.3 3" stroke="#000" strokeWidth="0.8" fill="none" opacity="0.75" />
+            <text x="12" y="19.5" textAnchor="middle" fill="#000" fontSize="1.5" fontFamily="'Playfair Display', Georgia, serif" fontStyle="italic" fontWeight="700">FARM LP</text>
           </>
         );
       default:
@@ -178,7 +172,7 @@ export const Projects: React.FC<ProjectsProps> = ({ t }) => {
     const scrollPos = tl.scrollTrigger.labelToScroll(`project-${index}`);
     
     // Jump instantly using Lenis if active, otherwise fallback to window.scrollTo
-    const lenis = (window as any).lenis;
+    const lenis = (window as unknown as { lenis?: { scrollTo: (pos: number, opts?: { immediate?: boolean }) => void } }).lenis;
     if (lenis) {
       lenis.scrollTo(scrollPos, { immediate: true });
     } else {
@@ -445,14 +439,19 @@ export const Projects: React.FC<ProjectsProps> = ({ t }) => {
                         })}
                       </div>
                       
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="projects__info-link"
-                      >
-                        GitHub <ArrowRightIcon width={14} height={14} />
-                      </a>
+                      <div className="projects__info-links">
+                        {(project.links ?? [{ label: 'GitHub', url: project.url }]).map((link) => (
+                          <a
+                            key={link.url}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="projects__info-link"
+                          >
+                            {link.label} <ArrowRightIcon width={14} height={14} />
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   );
                 })}
@@ -608,14 +607,19 @@ export const Projects: React.FC<ProjectsProps> = ({ t }) => {
                     })}
                   </div>
                   
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="projects__mobile-link"
-                  >
-                    GitHub <ArrowRightIcon width={14} height={14} />
-                  </a>
+                  <div className="projects__mobile-links">
+                    {(project.links ?? [{ label: 'GitHub', url: project.url }]).map((link) => (
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="projects__mobile-link"
+                      >
+                        {link.label} <ArrowRightIcon width={14} height={14} />
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </div>
             );

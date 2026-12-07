@@ -97,4 +97,65 @@ export const LOGO_SVGS: Record<string, React.FC<React.SVGProps<SVGSVGElement>>> 
       <circle cx="80" cy="25" r="4.5" fill="currentColor" />
     </svg>
   ),
+  'Zustand': (props) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <circle cx="7.5" cy="6.5" r="2.8" />
+      <circle cx="16.5" cy="6.5" r="2.8" />
+      <circle cx="12" cy="14" r="6.8" />
+      <circle cx="9.8" cy="12.8" r="0.9" fill="#1B0C0C" />
+      <circle cx="14.2" cy="12.8" r="0.9" fill="#1B0C0C" />
+      <ellipse cx="12" cy="15.2" rx="1.6" ry="1.1" fill="#1B0C0C" />
+    </svg>
+  ),
+  'TanStack Query': (props) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-35 12 12)" />
+      <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(35 12 12)" />
+      <circle cx="12" cy="12" r="2" fill="currentColor" />
+    </svg>
+  ),
+  'C# / .NET 10': (props) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12 1.5L2.5 7v10L12 22.5 21.5 17V7L12 1.5zm-1.2 14.3c-2.3 0-4.1-1.6-4.1-3.8s1.8-3.8 4.1-3.8c1.3 0 2.5.6 3.2 1.5l-1.5 1.1c-.4-.5-1-.8-1.7-.8-1.2 0-2.1.9-2.1 2s.9 2 2.1 2c.7 0 1.3-.3 1.7-.8l1.5 1.1c-.7.9-1.9 1.5-3.2 1.5zm6.6-2.9h-.9v1.3h-1.1v-1.3h-1.2v1.3h-1.1v-1.3h-.8v-1h.8v-.9h-.8v-1h.8V8.7h1.1v1.2h1.2V8.7h1.1v1.2h.9v1h-.9v.9h.9v1zm-2-.9v-.9h-1.2v.9h1.2z" />
+    </svg>
+  ),
+  'PHP': (props) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12 4.5C5.4 4.5 0 7.86 0 12s5.4 7.5 12 7.5 12-3.36 12-7.5-5.4-7.5-12-7.5zM7.6 13.7H5.9l-.35 1.8H4l1.2-6.2h2.8c1.3 0 2.05.7 1.82 1.95-.24 1.3-1.08 2.45-2.22 2.45zm-.45-3.15h-.85l-.4 2h.85c.65 0 1.05-.38 1.15-1.02.08-.6-.2-.98-.75-.98zm6.05 3.15h-1.5l.48-2.55c.08-.4-.06-.6-.48-.6h-.95l-.6 3.15H8.65l1.2-6.2h1.5l-.4 2.05h1.15c1.1 0 1.65.58 1.45 1.62l-.35 2.53zm4.8 0h-1.7l-.35 1.8h-1.55l1.2-6.2h2.8c1.3 0 2.05.7 1.82 1.95-.24 1.3-1.08 2.45-2.22 2.45zm-.45-3.15h-.85l-.4 2h.85c.65 0 1.05-.38 1.15-1.02.08-.6-.2-.98-.75-.98z" />
+    </svg>
+  ),
+  'Drizzle ORM': (props) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" {...props}>
+      <line x1="7" y1="6" x2="3.5" y2="14" />
+      <line x1="12.5" y1="6" x2="9" y2="14" />
+      <line x1="14.5" y1="10" x2="11" y2="18" />
+      <line x1="20" y1="10" x2="16.5" y2="18" />
+    </svg>
+  ),
+  'Unity': (props) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M10.4 17.8l-3.9-2.2 2.2-3.9-2.2-3.9 3.9-2.2V1.2L2 6v12l8.4 4.8v-5zm3.2 0v5L22 18V6l-8.4-4.8v4.4l3.9 2.2-2.2 3.9 2.2 3.9-3.9 2.2zM12 7.5L8.2 12 12 16.5l3.8-4.5L12 7.5z" />
+    </svg>
+  ),
+  'Python / Playwright': (props) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M11.9 2C8.7 2 8.9 3.4 8.9 3.4v1.5h3.1v.5H6.8S4 5.1 4 8.3s2.4 3.1 2.4 3.1h1.4V9.8s-.1-2.4 2.4-2.4h4.1s2.3 0 2.3-2.2V3.8S17 2 11.9 2zm-1.6 1.4a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3zM12.1 22c3.2 0 3-1.4 3-1.4v-1.5H12v-.5h5.2s2.8.3 2.8-2.9-2.4-3.1-2.4-3.1h-1.4v1.6s.1 2.4-2.4 2.4H9.7s-2.3 0-2.3 2.2v1.4S7 22 12.1 22zm1.6-1.4a.65.65 0 1 1 0-1.3.65.65 0 0 1 0 1.3z" />
+    </svg>
+  ),
+  'Vitest': (props) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12 2L2 6.5l10 15.5L22 6.5 12 2zm0 3.2l5.8 2.6-5.8 9.2-5.8-9.2L12 5.2zm2.2 3.3l-2.6 4.2-1.4-1.8-1.4 1.1 2.9 3.7 3.9-6.3-1.4-.9z" />
+    </svg>
+  ),
+  'GitHub Actions': (props) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 14.5v-9l7 4.5-7 4.5z" />
+    </svg>
+  ),
+  'Supabase': (props) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M13.6 21.8c-.6.8-1.9.3-1.9-.7V13.8H4.6c-1.1 0-1.7-1.3-1-2.1L10.4 2.2c.6-.8 1.9-.3 1.9.7v7.3h7.1c1.1 0 1.7 1.3 1 2.1l-6.8 9.5z" />
+    </svg>
+  ),
 };

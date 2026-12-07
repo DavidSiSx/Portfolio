@@ -31,38 +31,56 @@ const SKILL_METADATA: Record<string, {
   'React 19': {
     year: '2013',
     type: 'Library',
-    mastery: 82,
+    mastery: 86,
     gradient: 'linear-gradient(135deg, #00d8ff 0%, #002b36 100%)',
-    projects: ['Hexacore', 'Invitaciones XV', 'Gestor Agrícola', 'Zotz Barber'],
-    descEs: 'Arquitectura de componentes estructurados, ganchos avanzados de React 19, optimización del virtual DOM y sincronización ágil de estados globales con Context y Zustand.',
-    descEn: 'Structured component architecture, advanced React 19 hooks, virtual DOM optimization, and global state management with Context and Zustand.'
+    projects: ['KBeca', 'Hexacore', 'StudyAI', 'Gestor Agrícola'],
+    descEs: 'Arquitectura de componentes estructurados, ganchos avanzados de React 19, Server Components y sincronización ágil de estados globales.',
+    descEn: 'Structured component architecture, advanced React 19 hooks, Server Components, and global state synchronization.'
   },
   'Next.js 16': {
     year: '2016',
     type: 'Framework',
-    mastery: 75,
+    mastery: 85,
     gradient: 'linear-gradient(135deg, #333333 0%, #000000 100%)',
-    projects: ['AI Dashboard'],
-    descEs: 'Enrutamiento avanzado con App Router, optimización SEO nativa, estrategias de carga híbrida (SSR, SSG, ISR) e integración de endpoints internos seguros.',
-    descEn: 'App Router architecture, native SEO optimization, hybrid rendering models (SSR, SSG, ISR), and secure route handlers integration.'
+    projects: ['KBeca', 'Hexacore', 'StudyAI'],
+    descEs: 'App Router, React Server Components, Server Actions, optimización de LCP (Lighthouse 100/100) y rutas i18n con next-intl.',
+    descEn: 'App Router, React Server Components, Server Actions, LCP optimization (100/100 Lighthouse), and i18n routing with next-intl.'
   },
   'TypeScript': {
     year: '2012',
     type: 'Language',
-    mastery: 78,
+    mastery: 85,
     gradient: 'linear-gradient(135deg, #3178c6 0%, #0e3762 100%)',
-    projects: ['Hexacore', 'Invitaciones XV', 'Gestor Agrícola', 'AI Dashboard'],
-    descEs: 'Tipado estricto, genéricos reutilizables complejos, aserciones seguras de tipo, utilerías avanzadas y configuraciones robustas para evitar errores en tiempo de ejecución.',
-    descEn: 'Strict typing, reusable generic architectures, custom type guards, utility types, and compiler configs to eliminate runtime failures.'
+    projects: ['KBeca', 'Hexacore', 'StudyAI', 'Gestor Agrícola'],
+    descEs: 'Tipado estricto, esquemas validados con Zod, utilerías genéricas y compilación segura sin errores en tiempo de ejecución.',
+    descEn: 'Strict typing, Zod-validated schemas, generic utilities, and compiler safety eliminating runtime failures.'
   },
   'Tailwind v4': {
     year: '2017',
     type: 'CSS Engine',
-    mastery: 85,
+    mastery: 88,
     gradient: 'linear-gradient(135deg, #38b2ac 0%, #1a5c59 100%)',
-    projects: ['Hexacore', 'AI Dashboard'],
-    descEs: 'Composición de layouts responsivos complejos, extensión de temas vía tokens de diseño y diseño adaptativo dinámico sin hojas de estilo monolíticas.',
-    descEn: 'Complex responsive layout building, custom theme extension using utility tokens, and fluid layout design without monolithic css rules.'
+    projects: ['KBeca', 'Hexacore', 'StudyAI'],
+    descEs: 'Sistemas de diseño semánticos (tokens oklch), layouts responsivos mobile-first y temas dinámicos con Tailwind CSS v4.',
+    descEn: 'Semantic design systems (oklch tokens), mobile-first responsive layouts, and dynamic theming with Tailwind CSS v4.'
+  },
+  'Zustand': {
+    year: '2019',
+    type: 'State Mgmt',
+    mastery: 80,
+    gradient: 'linear-gradient(135deg, #6d5a4f 0%, #241b17 100%)',
+    projects: ['KBeca', 'StudyAI'],
+    descEs: 'Gestión ligera de estado global en cliente sincronizada con URL params y almacenamiento persistente.',
+    descEn: 'Lightweight client global state management synchronized with URL search params and persistent storage.'
+  },
+  'TanStack Query': {
+    year: '2019',
+    type: 'Async State',
+    mastery: 78,
+    gradient: 'linear-gradient(135deg, #ff4154 0%, #5c0d17 100%)',
+    projects: ['StudyAI'],
+    descEs: 'Caché inteligente de peticiones, invalidación optimista, polling de estados de indexación y sincronización servidor-cliente.',
+    descEn: 'Smart request caching, optimistic invalidation, background indexing polling, and server-client state synchronization.'
   },
   'Mapbox GL': {
     year: '2014',
@@ -105,7 +123,7 @@ const SKILL_METADATA: Record<string, {
     type: 'Runtime',
     mastery: 76,
     gradient: 'linear-gradient(135deg, #339933 0%, #123e12 100%)',
-    projects: ['Invitaciones XV', 'Gestor Agrícola'],
+    projects: ['KBeca', 'Hexacore', 'Gestor Agrícola'],
     descEs: 'Programación asíncrona de I/O eficiente no bloqueante, manejo nativo de sistemas de archivos, optimización del event loop y consumo de APIs de streams.',
     descEn: 'Efficient asynchronous, non-blocking backends, file system access, event loop optimization, streams orchestration, and scalable microservices.'
   },
@@ -130,20 +148,92 @@ const SKILL_METADATA: Record<string, {
   'Prisma': {
     year: '2019',
     type: 'ORM Layer',
-    mastery: 74,
+    mastery: 78,
     gradient: 'linear-gradient(135deg, #0c344b 0%, #1b8a5a 100%)',
+    projects: ['Hexacore'],
+    descEs: 'Esquemas declarativos con soporte dual PostgreSQL/SQLite, migraciones y consultas tipadas en Server Actions.',
+    descEn: 'Declarative schemas with dual PostgreSQL/SQLite adapters, migrations, and type-safe queries in Server Actions.'
+  },
+  'Drizzle ORM': {
+    year: '2022',
+    type: 'ORM Layer',
+    mastery: 80,
+    gradient: 'linear-gradient(135deg, #a7d930 0%, #2d3d0a 100%)',
+    projects: ['KBeca'],
+    descEs: 'Consultas SQL tipadas de alto rendimiento con arreglos nativos e índices GIN en PostgreSQL.',
+    descEn: 'High-performance type-safe SQL queries leveraging PostgreSQL native arrays and GIN indexes.'
+  },
+  'C# / .NET 10': {
+    year: '2002',
+    type: 'Backend & Game',
+    mastery: 76,
+    gradient: 'linear-gradient(135deg, #512bd4 0%, #1f0e5c 100%)',
+    projects: ['EchoScrap'],
+    descEs: 'Desarrollo orientado a objetos en C# para videojuegos en Unity 6 y APIs REST en ASP.NET Core (.NET 10) con EF Core y Dapper.',
+    descEn: 'Object-oriented C# development for Unity 6 gameplay systems and ASP.NET Core (.NET 10) REST APIs with EF Core and Dapper.'
+  },
+  'PHP': {
+    year: '1995',
+    type: 'Backend',
+    mastery: 74,
+    gradient: 'linear-gradient(135deg, #777bb4 0%, #292c54 100%)',
     projects: [],
-    descEs: 'Definición declarativa de bases de datos mediante prisma schemas, autogeneración del cliente tipado de base de datos y control de histórico de cambios.',
-    descEn: 'Type-safe declarative database client schemas, auto-generated query clients, entity relationship mappings, and historical migration tracks.'
+    descEs: 'Mantenimiento y desarrollo de vistas MVC en producción con CodeIgniter y Tailwind CSS durante mi estancia en Genotipo.',
+    descEn: 'Production MVC view architecture and UI maintenance with CodeIgniter and Tailwind CSS during my internship at Genotipo.'
   },
   'PostgreSQL': {
     year: '1996',
     type: 'Database',
-    mastery: 75,
+    mastery: 80,
     gradient: 'linear-gradient(135deg, #336791 0%, #173347 100%)',
-    projects: ['Hexacore'],
-    descEs: 'Administración de bases de datos relacionales, optimización de índices, llaves foráneas y búsquedas vectoriales avanzadas con la extensión pgvector.',
-    descEn: 'Relational database schema structure, indices optimizations, relational constraints, and high-performance vector operations using pgvector.'
+    projects: ['KBeca', 'Hexacore'],
+    descEs: 'Modelado relacional, indexado GIN de alto rendimiento para filtros compuestos y búsquedas vectoriales semánticas con pgvector.',
+    descEn: 'Relational schema design, high-speed GIN indexing for multi-filter matching, and semantic vector search using pgvector.'
+  },
+  'Unity': {
+    year: '2005',
+    type: 'Game Engine',
+    mastery: 78,
+    gradient: 'linear-gradient(135deg, #2b2b2b 0%, #090909 100%)',
+    projects: ['EchoScrap'],
+    descEs: 'Sistemas de combate, proyección VFX sin asignaciones en GC, UI persistente y trabajo en equipo bajo Gitflow y Pull Requests.',
+    descEn: 'Combat mechanics, zero-GC VFX projection, persistent UI settings, and team collaboration via Gitflow and Pull Requests.'
+  },
+  'Python / Playwright': {
+    year: '2020',
+    type: 'Automation',
+    mastery: 76,
+    gradient: 'linear-gradient(135deg, #3776ab 0%, #1d4e2d 100%)',
+    projects: ['KBeca'],
+    descEs: 'Pipelines automatizados de scraping e ingesta de datos con Python 3.12, Playwright, Pydantic y validación estructurada con Gemini.',
+    descEn: 'Automated scraping and data ingestion pipelines built with Python 3.12, Playwright, Pydantic, and Gemini structured extraction.'
+  },
+  'Vitest': {
+    year: '2021',
+    type: 'Testing',
+    mastery: 76,
+    gradient: 'linear-gradient(135deg, #6e9f18 0%, #253805 100%)',
+    projects: ['KBeca', 'Hexacore', 'StudyAI'],
+    descEs: 'Pruebas unitarias e integración con Testing Library y jsdom integradas a flujos automáticos de CI/CD.',
+    descEn: 'Unit and integration test suites with Testing Library and jsdom wired into automated CI/CD workflows.'
+  },
+  'GitHub Actions': {
+    year: '2018',
+    type: 'CI/CD',
+    mastery: 78,
+    gradient: 'linear-gradient(135deg, #2088ff 0%, #0a2d57 100%)',
+    projects: ['KBeca', 'Hexacore', 'StudyAI'],
+    descEs: 'Pipelines de integración continua (Prettier, ESLint, tsc, Vitest, build) y tareas programadas cron para ingesta automática.',
+    descEn: 'Continuous integration pipelines (Prettier, ESLint, tsc, Vitest, build) and scheduled cron jobs for automated data ingestion.'
+  },
+  'Supabase': {
+    year: '2020',
+    type: 'BaaS / DB',
+    mastery: 78,
+    gradient: 'linear-gradient(135deg, #3ecf8e 0%, #10472e 100%)',
+    projects: ['KBeca', 'Hexacore', 'StudyAI'],
+    descEs: 'Alojamiento PostgreSQL + pgvector, autenticación SSR y almacenamiento en tiempo real para aplicaciones Next.js.',
+    descEn: 'Hosted PostgreSQL + pgvector databases, SSR authentication, and real-time storage for Next.js applications.'
   },
   'MySQL': {
     year: '1995',
@@ -175,20 +265,20 @@ const SKILL_METADATA: Record<string, {
   'RAG / Vector DBs': {
     year: '2023',
     type: 'AI Tooling',
-    mastery: 65,
+    mastery: 74,
     gradient: 'linear-gradient(135deg, #7b1fa2 0%, #310744 100%)',
     projects: ['Hexacore'],
-    descEs: 'Diseño de flujos RAG con embeddings de texto, indexado semántico en bases vectoriales, e inyección precisa de contexto relevante a LLMs.',
-    descEn: 'Retrieval-Augmented Generation workflows, text embedding conversions, semantic indexing in vector stores, and custom context inject strategies.'
+    descEs: 'Diseño de flujos RAG híbridos con embeddings locales (Transformers.js), indexado semántico en pgvector e inyección de contexto a LLMs.',
+    descEn: 'Hybrid RAG workflows with local embeddings (Transformers.js), semantic indexing in pgvector, and LLM context injection.'
   },
   'LLM APIs': {
     year: '2022',
     type: 'AI Tooling',
-    mastery: 72,
+    mastery: 80,
     gradient: 'linear-gradient(135deg, #0288d1 0%, #014368 100%)',
-    projects: ['Hexacore'],
-    descEs: 'Consumo avanzado de API de Gemini y OpenAI, validación de salidas estructuradas JSON Schema y optimización de prompts dinámicos.',
-    descEn: 'Direct orchestration of Gemini and OpenAI APIs, strict validation via JSON schemas, dynamic system prompting, and token budget management.'
+    projects: ['KBeca', 'Hexacore'],
+    descEs: 'Orquestación de Gemini API con salidas estructuradas (JSON Schema / Zod), SSE streaming en vivo y pipelines de extracción.',
+    descEn: 'Gemini API orchestration with structured outputs (JSON Schema / Zod), live SSE streaming, and automated extraction pipelines.'
   }
 };
 
@@ -203,16 +293,26 @@ const ALBUM_DESIGNS: Record<string, {
   'Next.js 16': { artist: 'THE APP ROUTERS', album: 'SERVER SIDE STORY', genre: 'Indie Rock', themeColor: '#ffffff', styleType: 'indie' },
   'TypeScript': { artist: 'STRICT COMPILATION', album: 'TYPE-SAFE SESSIONS', genre: 'Classic Jazz', themeColor: '#3178c6', styleType: 'jazz' },
   'Tailwind v4': { artist: 'UTILITY WAVES', album: 'FLUID SATELLITES', genre: 'Disco/New Wave', themeColor: '#38b2ac', styleType: 'disco' },
+  'Zustand': { artist: 'THE BEAR STORES', album: 'MINIMAL STATE', genre: 'Lo-Fi Beats', themeColor: '#a88463', styleType: 'ambient' },
+  'TanStack Query': { artist: 'CACHE & REFETCH', album: 'STALE WHILE FRESH', genre: 'Synth-Pop', themeColor: '#ff4154', styleType: 'synth' },
   'Mapbox GL': { artist: 'THE CARTOGRAPHERS', album: 'GEO-RHYTHMS', genre: 'Ambient Folk', themeColor: '#4264fb', styleType: 'ambient' },
   'Chart.js': { artist: 'THE DATA POINTS', album: 'CANVAS CONCERTO', genre: 'Orchestral', themeColor: '#ff6384', styleType: 'ambient' },
   'Recharts': { artist: 'VECTOR GROOVE', album: 'SVG COMPOSITIONS', genre: 'Lo-Fi Chill', themeColor: '#3182bd', styleType: 'ambient' },
   'NestJS 11': { artist: 'MODULAR SYNERGY', album: 'DECORATOR BEATS', genre: 'Prog Rock', themeColor: '#e0234e', styleType: 'grunge' },
   'Node.js': { artist: 'THE EVENT LOOP', album: 'NON-BLOCKING LIVES', genre: 'Techno', themeColor: '#339933', styleType: 'techno' },
+  'C# / .NET 10': { artist: 'THE MANAGED TYPES', album: 'CLR SYMPHONY', genre: 'Prog Metal', themeColor: '#8b5cf6', styleType: 'metal' },
+  'PHP': { artist: 'MVC HERITAGE', album: 'SERVER TEMPLATES', genre: 'Classic Rock', themeColor: '#8892bf', styleType: 'soul' },
   'Express': { artist: 'FAST ROUTING', album: 'MIDDLEWARE MAGIC', genre: 'Garage Punk', themeColor: '#888888', styleType: 'punk' },
   'TypeORM': { artist: 'SQL RELATIONS', album: 'ENTITIES IN LOVE', genre: 'Motown Soul', themeColor: '#e53935', styleType: 'soul' },
+  'Drizzle ORM': { artist: 'ZERO OVERHEAD', album: 'TYPE-SAFE SQL', genre: 'Electro Pop', themeColor: '#c5f74f', styleType: 'disco' },
   'Prisma': { artist: 'SCHEMA SOUND', album: 'THE QUERY RUN', genre: 'Electro Funk', themeColor: '#1b8a5a', styleType: 'disco' },
-  'PostgreSQL': { artist: 'ELEPHANT DRUMS', album: 'ACID RELATIONS', genre: 'Heavy Metal', themeColor: '#336791', styleType: 'metal' },
+  'PostgreSQL': { artist: 'ELEPHANT DRUMS', album: 'ACID & GIN INDEXES', genre: 'Heavy Metal', themeColor: '#336791', styleType: 'metal' },
   'MySQL': { artist: 'THE QUERY STRINGS', album: 'JOIN THE RHYTHM', genre: 'Vintage Rock', themeColor: '#00758f', styleType: 'soul' },
+  'Unity': { artist: 'FRAME BY FRAME', album: 'ZERO GC SESSIONS', genre: 'Post-Rock', themeColor: '#e5e7eb', styleType: 'indie' },
+  'Python / Playwright': { artist: 'HEADLESS RUNNERS', album: 'CRON SCRAPER LP', genre: 'Synthwave', themeColor: '#38bdf8', styleType: 'techno' },
+  'Vitest': { artist: 'GREEN ASSERTIONS', album: 'FAST TEST SUITE', genre: 'Indie Pop', themeColor: '#84cc16', styleType: 'pop' },
+  'GitHub Actions': { artist: 'THE WORKFLOWS', album: 'PASSING PIPELINE', genre: 'Techno', themeColor: '#3b82f6', styleType: 'techno' },
+  'Supabase': { artist: 'OPEN BACKEND', album: 'EDGE POSTGRES', genre: 'Dream Pop', themeColor: '#3ecf8e', styleType: 'pop' },
   'Git / GitHub': { artist: 'MERGE CONFLICT', album: 'BRANCHING OUT', genre: 'Grunge/Alt', themeColor: '#f05032', styleType: 'grunge' },
   'Firebase': { artist: 'THE REAL-TIMERS', album: 'CLOUD STRATUM', genre: 'Dream Pop', themeColor: '#ffca28', styleType: 'pop' },
   'RAG / Vector DBs': { artist: 'SEMANTIC SEARCH', album: 'EMBEDDING MEMORIES', genre: 'Psych Rock', themeColor: '#7b1fa2', styleType: 'grunge' },
