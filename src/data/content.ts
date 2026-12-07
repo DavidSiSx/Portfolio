@@ -57,9 +57,9 @@ export const content: { es: Translation; en: Translation } = {
   es: {
     nav: { about: 'Sobre Mí', skills: 'Habilidades', projects: 'Proyectos', contact: 'Contacto' },
     hero: {
-      eyebrow: 'Desarrollo de Software Multiplataforma',
+      eyebrow: 'Ingeniería en Desarrollo y Gestión de Software',
       title: 'DAVID SIERRA',
-      subtitle: 'Desarrollo de Software Multiplataforma • Cancún, MX',
+      subtitle: 'Desarrollador Full-Stack Multiplataforma • Cancún, MX',
       scrollText: 'SCROLL PARA MÁS DETALLES',
       status: 'REPRODUCIENDO AHORA',
       cvEs: 'CV Español',
@@ -68,11 +68,11 @@ export const content: { es: Translation; en: Translation } = {
     about: {
       eyebrow: 'SOBRE MÍ',
       title: 'Sobre mí',
-      bio: 'Soy un desarrollador apasionado por construir experiencias digitales que combinen ingeniería sólida con diseño intencional. Actualmente curso Desarrollo de Software Multiplataforma en la Universidad Tecnológica de Cancún, donde transformo ideas complejas en interfaces limpias y eficientes. Mi enfoque va más allá del código: busco entender los fundamentos, aplicar arquitectura limpia y crear productos que la gente realmente disfrute usar. Cada proyecto es una oportunidad para aprender algo nuevo y empujar mis límites técnicos.',
+      bio: 'Soy desarrollador full-stack multiplataforma con enfoque en Frontend (React 19, Next.js 16, TypeScript) y experiencia previa como practicante en Genotipo (Mayo–Agosto 2025). TSU en Desarrollo de Software (2023–2025) y actualmente cursando el último cuatrimestre (10.º) de Ingeniería en Desarrollo y Gestión de Software en la Universidad Tecnológica de Cancún. Combino arquitectura limpia, diseño intencional, APIs backend (.NET, Node.js, PHP), Unity/C# e integraciones de IA aplicada con testing y CI/CD.',
       items: [
-        { icon: 'code', text: 'Apasionado por traducir diseños complejos en código limpio y eficiente con React y Next.js.' },
-        { icon: 'map', text: 'Actualmente cursando Desarrollo de Software Multiplataforma en la UT de Cancún.' },
-        { icon: 'user', text: 'Centrado en aplicar principios de ingeniería real para potenciar la experiencia del usuario.' }
+        { icon: 'code', text: 'Experiencia en Genotipo (PHP/CodeIgniter, Tailwind, Gitflow) y proyectos en producción con Next.js, RAG/pgvector y CI/CD.' },
+        { icon: 'map', text: '10.º cuatrimestre de Ingeniería en Desarrollo y Gestión de Software — UT Cancún (Candidato a Estadía Ene–Abr 2027).' },
+        { icon: 'user', text: 'Certificado Cisco CCNA, Cisco JS Essentials 1 & 2 e Inglés B1 (TOEFL iBT).' }
       ]
     },
     skills: {
@@ -126,13 +126,13 @@ export const content: { es: Translation; en: Translation } = {
           badgeLabel: 'Proyecto Escolar',
           desc: 'Panel analítico Next.js 16 para procesar y graficar el impacto académico de la IA.',
           tech: ['Next.js 16', 'PapaParse', 'Recharts', 'Tailwind v4'],
-          url: 'https://github.com/DavidSiSx/DashobardImpactodeIAenAlumnos',
+          url: 'https://github.com/DavidSiSx/DashboardImpactodeIAenAlumnos',
         },
       ],
     },
     contact: {
       title: '¿Hablamos?',
-      description: 'Estoy disponible para ofertas de residencia profesional, colaboraciones de código abierto o proyectos full-stack.',
+      description: 'Disponible para estadía profesional (Enero–Abril 2027), proyectos full-stack o desarrollo multiplataforma.',
       github: 'GitHub',
       email: 'Email',
       linkedin: 'LinkedIn',
@@ -142,9 +142,9 @@ export const content: { es: Translation; en: Translation } = {
   en: {
     nav: { about: 'About', skills: 'Skills', projects: 'Projects', contact: 'Contact' },
     hero: {
-      eyebrow: 'Multiplatform Software Development',
+      eyebrow: 'Software Development & Management Engineering',
       title: 'DAVID SIERRA',
-      subtitle: 'Multiplatform Software Dev • Cancún, MX',
+      subtitle: 'Multiplatform Full-Stack Dev • Cancún, MX',
       scrollText: 'SCROLL FOR CONTEXT',
       status: 'NOW PLAYING',
       cvEs: 'CV Spanish',
@@ -153,11 +153,11 @@ export const content: { es: Translation; en: Translation } = {
     about: {
       eyebrow: 'ABOUT ME',
       title: 'About me',
-      bio: 'I am a developer passionate about building digital experiences that combine solid engineering with intentional design. Currently studying Multiplatform Software Development at the Technological University of Cancún, where I transform complex ideas into clean, efficient interfaces. My focus goes beyond code: I seek to understand fundamentals, apply clean architecture, and create products people genuinely enjoy using. Every project is an opportunity to learn something new and push my technical limits.',
+      bio: 'Multiplatform Full-Stack Developer with a Frontend focus (React 19, Next.js 16, TypeScript) and prior Frontend Intern experience at Genotipo (May–Aug 2025). Associate Degree in IT (2023–2025) and currently in the final (10th) term of Software Development and Management Engineering at UT Cancún. I combine clean architecture and intentional UI design with backend APIs (.NET, Node.js, PHP), Unity/C#, and applied AI pipelines backed by testing and CI/CD.',
       items: [
-        { icon: 'code', text: 'Passionate about translating complex designs into clean and efficient code with React and Next.js.' },
-        { icon: 'map', text: 'Currently studying Multiplatform Software Development at UT Cancún.' },
-        { icon: 'user', text: 'Focused on applying real-world engineering principles to enhance user experiences.' }
+        { icon: 'code', text: 'Experience at Genotipo (PHP/CodeIgniter, Tailwind, Gitflow) plus production apps using Next.js, RAG/pgvector, and CI/CD.' },
+        { icon: 'map', text: 'Final term (10th) in Software Development & Management Engineering — UT Cancún (Internship Candidate Jan–Apr 2027).' },
+        { icon: 'user', text: 'Cisco CCNA, Cisco JS Essentials 1 & 2 certified, and English B1 (TOEFL iBT).' }
       ]
     },
     skills: {
@@ -211,13 +211,13 @@ export const content: { es: Translation; en: Translation } = {
           badgeLabel: 'School Project',
           desc: 'Next.js 16 analytics client parsing CSV datasets locally and outputting interactive Recharts.',
           tech: ['Next.js 16', 'PapaParse', 'Recharts', 'Tailwind v4'],
-          url: 'https://github.com/DavidSiSx/DashobardImpactodeIAenAlumnos',
+          url: 'https://github.com/DavidSiSx/DashboardImpactodeIAenAlumnos',
         },
       ],
     },
     contact: {
       title: "Let's Connect",
-      description: 'I am available for professional residency programs, open-source collaborations, or full-stack web roles.',
+      description: 'Available for engineering internship / estadía (Jan–Apr 2027), full-stack web roles, or multiplatform development.',
       github: 'GitHub',
       email: 'Email',
       linkedin: 'LinkedIn',
