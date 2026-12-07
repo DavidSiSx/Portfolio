@@ -483,48 +483,6 @@ const SkillAlbumCover: React.FC<SkillAlbumCoverProps> = ({ name, isActive = fals
         >
           {design.album}
         </text>
-
-        <g transform="translate(85, 76) scale(0.85)" opacity="0.3">
-          <rect width="8" height="4" fill="#fff" />
-          <line x1="1" y1="0.5" x2="1" y2="3.5" stroke="#000" strokeWidth="0.4" />
-          <line x1="2" y1="0.5" x2="2" y2="3.5" stroke="#000" strokeWidth="0.2" />
-          <line x1="3" y1="0.5" x2="3" y2="3.5" stroke="#000" strokeWidth="0.5" />
-          <line x1="4.5" y1="0.5" x2="4.5" y2="3.5" stroke="#000" strokeWidth="0.3" />
-          <line x1="5.5" y1="0.5" x2="5.5" y2="3.5" stroke="#000" strokeWidth="0.2" />
-          <line x1="6.5" y1="0.5" x2="6.5" y2="3.5" stroke="#000" strokeWidth="0.4" />
-        </g>
-
-        <text 
-          x="8" 
-          y="79" 
-          fill="#FFF" 
-          fontSize="2.2" 
-          fontFamily="var(--font-mono)" 
-          letterSpacing="0.1"
-          opacity="0.35"
-        >
-          STEREO LP
-        </text>
-
-        <text 
-          x="8" 
-          y="81.5" 
-          fill={design.themeColor} 
-          fontSize="1.8" 
-          fontFamily="var(--font-mono)" 
-          letterSpacing="0.1"
-          opacity="0.4"
-        >
-          33 1/3 RPM
-        </text>
-
-        <g transform="translate(6, 8) scale(0.7)" opacity="0.35">
-          <rect x="0" y="0" width="13" height="5.5" fill="#000" rx="0.5" />
-          <rect x="0.2" y="0.2" width="12.6" height="5.1" fill="none" stroke="#fff" strokeWidth="0.15" />
-          <text x="6.5" y="2" textAnchor="middle" fill="#fff" fontSize="1.3" fontWeight="900" fontFamily="var(--font-display)">PARENTAL</text>
-          <text x="6.5" y="3.4" textAnchor="middle" fill="#fff" fontSize="1.3" fontWeight="900" fontFamily="var(--font-display)">ADVISORY</text>
-          <text x="6.5" y="4.6" textAnchor="middle" fill="#fff" fontSize="0.9" fontFamily="var(--font-mono)">EXPLICIT CODING</text>
-        </g>
       </svg>
     </div>
   );

@@ -44,12 +44,12 @@ const PROJECT_THEMES = [
     '--project-glow': 'rgba(56, 189, 248, 0.14)',
     '--project-badge-bg': 'rgba(56, 189, 248, 0.12)',
   },
-  { // EchoScrap - Wasteland Amber
-    '--project-accent': '#F59E0B',
-    '--project-border': 'rgba(245, 158, 11, 0.35)',
-    '--project-border-hover': 'rgba(245, 158, 11, 0.75)',
-    '--project-glow': 'rgba(245, 158, 11, 0.14)',
-    '--project-badge-bg': 'rgba(245, 158, 11, 0.12)',
+  { // EchoScrap - Portal Purple
+    '--project-accent': '#A855F7',
+    '--project-border': 'rgba(168, 85, 247, 0.38)',
+    '--project-border-hover': 'rgba(168, 85, 247, 0.8)',
+    '--project-glow': 'rgba(168, 85, 247, 0.16)',
+    '--project-badge-bg': 'rgba(168, 85, 247, 0.12)',
   },
   { // Gestor Agrícola - Lime Green
     '--project-accent': '#AEEA00',
@@ -68,15 +68,108 @@ const TITLE_GENRE_CLASSES = [
   'project-title--chayanne'
 ];
 
+const EchoScrapPortalCover: React.FC = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    context.imageSmoothingEnabled = false;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    let animationId: number | undefined;
+    let startTime: number | undefined;
+    let disposed = false;
+
+    const sheets: HTMLImageElement[] = [];
+
+    const draw = (index: number) => {
+      const sheet = sheets[Math.floor(index / 48)];
+      if (!sheet?.naturalWidth) return;
+      const frame = index % 48;
+      const sx = (frame % 6) * 320 + 70;
+      const sy = Math.floor(frame / 6) * 180;
+      context.drawImage(sheet, sx, sy, 180, 180, 0, 0, 180, 180);
+    };
+
+    const animate = (now: number) => {
+      if (disposed) return;
+      startTime ??= now;
+      draw(Math.floor((now - startTime) * 0.06) % 288);
+      animationId = window.requestAnimationFrame(animate);
+    };
+
+    const syncPlayback = () => {
+      if (visible && !reducedMotion.matches) {
+        animationId ??= window.requestAnimationFrame(animate);
+      } else {
+        if (animationId !== undefined) window.cancelAnimationFrame(animationId);
+        animationId = undefined;
+        startTime = undefined;
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = Boolean(entry?.isIntersecting);
+      syncPlayback();
+    });
+    observer.observe(canvas);
+
+    reducedMotion.addEventListener('change', syncPlayback);
+
+    for (let i = 0; i < 6; i++) {
+      const image = new Image();
+      image.decoding = 'async';
+      if (i === 0) {
+        image.addEventListener('load', () => {
+          if (!disposed) draw(0);
+        });
+      }
+      image.src = `${import.meta.env.BASE_URL}abums/echoscrap-portal/Vortex_0${i}.png`;
+      sheets.push(image);
+    }
+
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      reducedMotion.removeEventListener('change', syncPlayback);
+      if (animationId !== undefined) window.cancelAnimationFrame(animationId);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={180}
+      height={180}
+      aria-label="Portal morado animado de EchoScrap"
+      className="projects__sleeve-img"
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        display: 'block',
+        imageRendering: 'pixelated',
+      }}
+    />
+  );
+};
+
 const ProjectSleeveArt: React.FC<{ index: number }> = ({ index }) => {
-  const albumData = [
-    { src: `${import.meta.env.BASE_URL}abums/KBecaAlbum.jpg`, alt: 'Portada del álbum KBeca Scholarship Engine' },
-    { src: `${import.meta.env.BASE_URL}abums/hexacorealbum.webp`, alt: 'Portada del álbum Hexacore Chiptunes' },
-    { src: `${import.meta.env.BASE_URL}abums/StudyAIAlbum.jpg`, alt: 'Portada del álbum StudyAI Neural Synth' },
-    { src: `${import.meta.env.BASE_URL}abums/EchoScrapAlbum.jpg`, alt: 'Portada del álbum EchoScrap Wasteland' },
-    { src: `${import.meta.env.BASE_URL}abums/GestorAlbum.webp`, alt: 'Portada del álbum Harvest Folk' }
-  ];
-  
+  if (index === 3) {
+    return <EchoScrapPortalCover />;
+  }
+
+  const albumData: Record<number, { src: string; alt: string }> = {
+    0: { src: `${import.meta.env.BASE_URL}abums/KBecaAlbum.jpg`, alt: 'Portada del álbum KBeca (parodia 166)' },
+    1: { src: `${import.meta.env.BASE_URL}abums/hexacorealbum.webp`, alt: 'Portada del álbum Hexacore Chiptunes' },
+    2: { src: `${import.meta.env.BASE_URL}abums/StudyAIAlbum.jpg`, alt: 'Portada del álbum StudyAI (parodia Lofi Girl)' },
+    4: { src: `${import.meta.env.BASE_URL}abums/GestorAlbum.webp`, alt: 'Portada del álbum Harvest Folk' }
+  };
+
   const album = albumData[index];
   if (!album) return null;
 
@@ -524,9 +617,6 @@ export const Projects: React.FC<ProjectsProps> = ({ t }) => {
                         className="projects__sleeve-jacket"
                         style={theme as React.CSSProperties}
                       >
-                        <span className="projects__sleeve-tracknumber">
-                          {`STEREO LP • SIDE A • 0${index + 1}`}
-                        </span>
                         <ProjectSleeveArt index={index} />
                       </div>
                     );
@@ -569,10 +659,7 @@ export const Projects: React.FC<ProjectsProps> = ({ t }) => {
 
                 {/* Sleeve cover */}
                 <div className={`projects__mobile-sleeve ${isHexacore ? 'projects__mobile-sleeve--interactive' : ''}`}>
-                  <span className="projects__sleeve-tracknumber">
-                    {`STEREO LP • SIDE A • 0${index + 1}`}
-                  </span>
-                    <ProjectSleeveArt index={index} />
+                  <ProjectSleeveArt index={index} />
                 </div>
 
                 {/* Info Details */}
